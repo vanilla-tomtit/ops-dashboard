@@ -13,7 +13,9 @@ const path = require('path');
 
 const STATIC_DIR = path.resolve(__dirname, '../../../main/resources/static');
 const APP_PATH = path.join(STATIC_DIR, 'app.js');
+const THEME_PATH = path.join(STATIC_DIR, 'theme.js');
 const HTML_PATH = path.join(STATIC_DIR, 'index.html');
+const CSS_PATH = path.join(STATIC_DIR, 'style.css');
 
 const REGISTERED_IDS = [
   'app-header',
@@ -26,6 +28,7 @@ const REGISTERED_IDS = [
   'preset-7',
   'preset-30',
   'preset-90',
+  'theme-toggle',
   'status-line',
   'kpis',
   'kpi-on-time',
@@ -157,6 +160,7 @@ function createFakeApi(overrides) {
 /**
  * Load the page and start the app against a fake API. `overrides` replaces any of the
  * fixtures by name (health, kpis, onTime, late, ticketsByCategory, vendors, failing).
+ * `overrides.window` replaces the window (localStorage) the theme script sees.
  * Returns { app, api, document, module } once the initial load has finished.
  */
 async function loadApp(overrides) {
@@ -164,10 +168,13 @@ async function loadApp(overrides) {
   const bodyMatch = html.match(/<body>([\s\S]*)<\/body>/);
   document.body.innerHTML = bodyMatch[1].replace(/<script[^>]*><\/script>/g, '');
 
+  document.documentElement.removeAttribute('data-theme');
+
   const api = createFakeApi(overrides);
   global.fetch = api.fetchImpl;
 
   jest.resetModules();
+  require(THEME_PATH).initTheme(document, (overrides && overrides.window) || window);
   const mod = require(APP_PATH);
   const app = mod.initApp(document, api.fetchImpl);
   await app.ready;
@@ -189,5 +196,7 @@ module.exports = {
   readIndexHtml,
   extractIds,
   APP_PATH,
+  THEME_PATH,
+  CSS_PATH,
   HTML_PATH
 };
