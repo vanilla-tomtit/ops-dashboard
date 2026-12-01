@@ -1,7 +1,64 @@
 /*
- * Marlowe & Finch operations dashboard. Light theme only; colours are hardcoded here.
- * (A theme toggle with CSS variables is ticket TODO-231.)
+ * Marlowe & Finch operations dashboard. Every colour is a variable in one of the two palettes
+ * below; theme.js picks one through data-theme on <html>.
  */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #14181f;
+  --text: #e5e7eb;
+  --text-muted: #a3acb9;
+  --label: #c3cad4;
+  --heading: #e6c9a8;
+  --surface: #1e242d;
+  --surface-hover: #2a323d;
+  --border: #39424f;
+  --border-header: #39424f;
+  --border-row: #2d3541;
+  --border-control: #556070;
+  --primary: #d9b48c;
+  --primary-hover: #e6c9a8;
+  --primary-text: #14181f;
+  --active-bg: #4a3a2c;
+  --active-border: #a98467;
+  --error: #fda4af;
+  --bar: #5fb3b3;
+  --bar-warn: #fb923c;
+  --bar-label: #d5dae1;
+  --bar-value: #a3acb9;
+  --due-bg: #3a2618;
+  --due-border: #fb923c;
+  --due-text: #fdba74;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f3f1ec;
+  --text: #1f2a37;
+  --text-muted: #6b7280;
+  --label: #4b5563;
+  --heading: #4a2c19;
+  --surface: #ffffff;
+  --surface-hover: #f8f6f1;
+  --border: #e3ddd1;
+  --border-header: #d9d3c7;
+  --border-row: #ece7dd;
+  --border-control: #c9c2b4;
+  --primary: #4a2c19;
+  --primary-hover: #613a22;
+  --primary-text: #ffffff;
+  --active-bg: #e8dfd2;
+  --active-border: #a98467;
+  --error: #9f1239;
+  --bar: #2f6f73;
+  --bar-warn: #c2410c;
+  --bar-label: #374151;
+  --bar-value: #6b7280;
+  --due-bg: #fff4ec;
+  --due-border: #c2410c;
+  --due-text: #9a3412;
+}
 
 * {
   box-sizing: border-box;
@@ -10,8 +67,8 @@
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #f3f1ec;
-  color: #1f2a37;
+  background: var(--page-bg);
+  color: var(--text);
 }
 
 .app {
@@ -29,18 +86,18 @@ body {
   align-items: flex-end;
   gap: 16px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #d9d3c7;
+  border-bottom: 2px solid var(--border-header);
 }
 
 .header h1 {
   margin: 0;
   font-size: 1.6rem;
-  color: #4a2c19;
+  color: var(--heading);
 }
 
 .subtitle {
   margin: 4px 0 0;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .range-form {
@@ -52,41 +109,41 @@ body {
 
 .range-field {
   font-size: 0.85rem;
-  color: #4b5563;
+  color: var(--label);
 }
 
 .range-field input {
   margin-left: 4px;
   padding: 6px 8px;
-  border: 1px solid #c9c2b4;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1f2a37;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 
 button {
   padding: 7px 12px;
-  border: 1px solid #c9c2b4;
+  border: 1px solid var(--border-control);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1f2a37;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
   cursor: pointer;
 }
 
 button:hover {
-  background: #f8f6f1;
+  background: var(--surface-hover);
 }
 
 #range-apply {
-  background: #4a2c19;
-  border-color: #4a2c19;
-  color: #ffffff;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
 }
 
 #range-apply:hover {
-  background: #613a22;
+  background: var(--primary-hover);
 }
 
 .presets {
@@ -96,9 +153,13 @@ button:hover {
 }
 
 .preset.active {
-  background: #e8dfd2;
-  border-color: #a98467;
+  background: var(--active-bg);
+  border-color: var(--active-border);
   font-weight: 600;
+}
+
+#theme-toggle {
+  margin-left: auto;
 }
 
 /* Status line */
@@ -107,11 +168,11 @@ button:hover {
   min-height: 1.4em;
   margin: 12px 0 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .status.error {
-  color: #9f1239;
+  color: var(--error);
   font-weight: 600;
 }
 
@@ -128,15 +189,15 @@ button:hover {
   display: flex;
   flex-direction: column;
   padding: 18px 20px;
-  background: #ffffff;
-  border: 1px solid #e3ddd1;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
 .kpi-value {
   font-size: 2rem;
   font-weight: 700;
-  color: #1f2a37;
+  color: var(--text);
 }
 
 .kpi-label {
@@ -144,7 +205,7 @@ button:hover {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* Charts */
@@ -159,8 +220,8 @@ button:hover {
 .chart {
   margin: 0;
   padding: 16px 20px;
-  background: #ffffff;
-  border: 1px solid #e3ddd1;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -169,7 +230,7 @@ button:hover {
   margin: 0 0 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #4a2c19;
+  color: var(--heading);
 }
 
 .chart-svg {
@@ -180,19 +241,19 @@ button:hover {
 }
 
 .chart-svg .bar {
-  fill: #2f6f73;
+  fill: var(--bar);
 }
 
 .chart-svg .bar.warn {
-  fill: #c2410c;
+  fill: var(--bar-warn);
 }
 
 .chart-svg .bar-label {
-  fill: #374151;
+  fill: var(--bar-label);
 }
 
 .chart-svg .bar-value {
-  fill: #6b7280;
+  fill: var(--bar-value);
   font-size: 12px;
 }
 
@@ -201,8 +262,8 @@ button:hover {
 .panel {
   padding: 16px 20px;
   margin-bottom: 24px;
-  background: #ffffff;
-  border: 1px solid #e3ddd1;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -216,14 +277,14 @@ button:hover {
 .late-table td {
   padding: 8px 10px;
   text-align: left;
-  border-bottom: 1px solid #ece7dd;
+  border-bottom: 1px solid var(--border-row);
 }
 
 .late-table th {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .late-table .num {
@@ -231,7 +292,7 @@ button:hover {
 }
 
 .late-table tr.empty td {
-  color: #6b7280;
+  color: var(--text-muted);
   font-style: italic;
 }
 
@@ -246,13 +307,13 @@ button:hover {
   grid-template-columns: 1fr;
   gap: 2px;
   padding: 10px 12px;
-  border-left: 4px solid #e3ddd1;
-  border-bottom: 1px solid #ece7dd;
+  border-left: 4px solid var(--border);
+  border-bottom: 1px solid var(--border-row);
 }
 
 .vendor.renewal-due {
-  border-left-color: #c2410c;
-  background: #fff4ec;
+  border-left-color: var(--due-border);
+  background: var(--due-bg);
 }
 
 .vendor-name {
@@ -262,10 +323,10 @@ button:hover {
 .vendor-meta,
 .vendor-end {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .vendor.renewal-due .vendor-end {
-  color: #9a3412;
+  color: var(--due-text);
   font-weight: 600;
 }
